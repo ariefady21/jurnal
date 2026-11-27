@@ -1,0 +1,349 @@
+{
+  "entities": {
+    "VisibleColumns": {
+      "title": "VisibleColumns",
+      "description": "Pengaturan visibilitas kolom opsional pada tabel jurnal trading.",
+      "type": "object",
+      "properties": {
+        "kurs": {
+          "type": "boolean",
+          "description": "Tampilkan kolom kurs per baris."
+        },
+        "targetDetail": {
+          "type": "boolean",
+          "description": "Tampilkan rincian target persen dan Rupiah."
+        },
+        "lotRekomendasi": {
+          "type": "boolean",
+          "description": "Tampilkan kolom lot rekomendasi."
+        },
+        "risiko": {
+          "type": "boolean",
+          "description": "Tampilkan kolom batas risiko pip dan maksimal."
+        },
+        "pair": {
+          "type": "boolean",
+          "description": "Tampilkan kolom pair instrumen trading."
+        },
+        "hasilAktual": {
+          "type": "boolean",
+          "description": "Tampilkan kolom hasil aktual."
+        },
+        "catatan": {
+          "type": "boolean",
+          "description": "Tampilkan kolom catatan transaksi."
+        }
+      },
+      "required": [
+        "kurs",
+        "targetDetail",
+        "lotRekomendasi",
+        "risiko",
+        "pair",
+        "hasilAktual",
+        "catatan"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Preferensi antarmuka dan akun aktif milik pengguna di cloud.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID pengguna Firebase pemilik preferensi.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "activeAccountId": {
+          "type": "string",
+          "description": "ID akun trading yang sedang aktif.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayUnit": {
+          "type": "string",
+          "description": "Satuan tampilan saldo di tabel.",
+          "enum": ["Semua", "IDR", "USD", "Cent"]
+        },
+        "isDark": {
+          "type": "boolean",
+          "description": "Status mode gelap."
+        },
+        "visibleColumns": {
+          "type": "object",
+          "description": "Preferensi kolom yang ditampilkan.",
+          "$ref": "#/entities/VisibleColumns"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen di server."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir di server."
+        }
+      },
+      "required": [
+        "userId",
+        "activeAccountId",
+        "displayUnit",
+        "isDark",
+        "visibleColumns",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AccountSettings": {
+      "title": "AccountSettings",
+      "description": "Konfigurasi modal, target, risiko, dan aturan trading untuk satu akun.",
+      "type": "object",
+      "properties": {
+        "kursRealtime": {
+          "type": "number",
+          "description": "Kurs USD/IDR aktif saat ini."
+        },
+        "kursDeposit": {
+          "type": "number",
+          "description": "Kurs USD/IDR saat deposit."
+        },
+        "accountType": {
+          "type": "string",
+          "description": "Jenis akun trading.",
+          "enum": ["Cent", "USD", "IDR"]
+        },
+        "hitunganCent": {
+          "type": "number",
+          "description": "Pengali Cent per 1 USD."
+        },
+        "depositIDR": {
+          "type": "number",
+          "description": "Modal deposit awal dalam Rupiah."
+        },
+        "targetMode": {
+          "type": "string",
+          "description": "Mode perhitungan target harian.",
+          "enum": ["percent", "rupiah"]
+        },
+        "targetPercent": {
+          "type": "number",
+          "description": "Target profit harian dalam persen."
+        },
+        "targetDailyRp": {
+          "type": "number",
+          "description": "Target profit harian dalam Rupiah."
+        },
+        "stopLossPercent": {
+          "type": "number",
+          "description": "Batas Stop Loss harian dalam persen."
+        },
+        "targetPips": {
+          "type": "number",
+          "description": "Target pips harian referensi."
+        },
+        "slPips": {
+          "type": "number",
+          "description": "Batas pips Stop Loss referensi."
+        },
+        "spread": {
+          "type": "number",
+          "description": "Spread rata-rata dalam pips."
+        },
+        "jumlahLayer": {
+          "type": "number",
+          "description": "Jumlah layer per eksekusi."
+        },
+        "targetBulananRp": {
+          "type": "number",
+          "description": "Target profit bulanan dalam Rupiah."
+        },
+        "skipWeekends": {
+          "type": "boolean",
+          "description": "Lewati Sabtu dan Minggu."
+        },
+        "marketType": {
+          "type": "string",
+          "description": "Jenis jadwal pasar akhir pekan.",
+          "enum": ["auto", "forex", "crypto"]
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Tanggal mulai trading (YYYY-MM-DD atau kosong).",
+          "maxLength": 10
+        },
+        "defaultPair": {
+          "type": "string",
+          "description": "Pair instrumen default untuk baris baru.",
+          "maxLength": 24
+        },
+        "defaultLotPerLayer": {
+          "type": "number",
+          "description": "Lot per layer default untuk baris baru."
+        },
+        "autoUseRecommendedLot": {
+          "type": "boolean",
+          "description": "Otomatis pakai lot rekomendasi saat saldo naik."
+        }
+      },
+      "required": [
+        "kursRealtime",
+        "kursDeposit",
+        "accountType",
+        "hitunganCent",
+        "depositIDR",
+        "targetMode",
+        "targetPercent",
+        "targetDailyRp",
+        "stopLossPercent",
+        "targetPips",
+        "spread",
+        "jumlahLayer",
+        "targetBulananRp"
+      ]
+    },
+    "TradingAccount": {
+      "title": "TradingAccount",
+      "description": "Akun jurnal trading milik pengguna beserta pengaturannya.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID pengguna Firebase pemilik akun trading.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama akun trading.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Urutan tab akun trading."
+        },
+        "settings": {
+          "type": "object",
+          "description": "Pengaturan modal dan target akun.",
+          "$ref": "#/entities/AccountSettings"
+        },
+        "lastKursUpdatedAt": {
+          "type": "string",
+          "description": "Label waktu pembaruan kurs terakhir.",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen di server."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir di server."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "sortOrder",
+        "settings",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Satu baris catatan trading harian dalam akun jurnal.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID pengguna Firebase pemilik catatan.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "accountId": {
+          "type": "string",
+          "description": "ID akun trading induk.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tanggal": {
+          "type": "string",
+          "description": "Tanggal transaksi format ISO YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "lotPerLayer": {
+          "type": "number",
+          "description": "Ukuran lot per layer."
+        },
+        "posisi": {
+          "type": "string",
+          "description": "Hasil posisi trading harian.",
+          "enum": ["Win", "Loss", "BE"]
+        },
+        "kursSaatBaris": {
+          "type": "number",
+          "description": "Kurs USD/IDR yang terkunci pada baris ini."
+        },
+        "hasilAktual": {
+          "type": "number",
+          "description": "Hasil aktual opsional dalam satuan akun aktif."
+        },
+        "pair": {
+          "type": "string",
+          "description": "Pair instrumen trading (misal XAUUSD).",
+          "maxLength": 24
+        },
+        "catatan": {
+          "type": "string",
+          "description": "Catatan singkat transaksi.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen di server."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir di server."
+        }
+      },
+      "required": [
+        "userId",
+        "accountId",
+        "tanggal",
+        "lotPerLayer",
+        "posisi",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/preferences": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Preferensi antarmuka dan akun aktif milik pengguna terautentikasi."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/TradingAccount" },
+      "description": "Dokumen akun jurnal trading milik pengguna."
+    },
+    "/users/{userId}/accounts/{accountId}/entries/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Subkoleksi baris catatan trading harian per akun."
+    }
+  }
+}
